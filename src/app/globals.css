@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Chhabra Agencies design tokens                                      */
+/* Deep charcoal night, ember orange, flame red, warm gold, off-white  */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-night: #0b0b10;
+  --color-night-soft: #101018;
+  --color-charcoal: #16161f;
+  --color-ash: #1e1e2a;
+  --color-line: #2a2a38;
+  --color-line-soft: #232331;
+
+  --color-ember: #ff7a1a;
+  --color-ember-deep: #e85d04;
+  --color-flame: #e5383b;
+  --color-gold: #f2b544;
+  --color-gold-deep: #c98f2b;
+
+  --color-cream: #f4efe6;
+  --color-cream-dim: #cfc9bd;
+  --color-muted: #98939f;
+  --color-faint: #6d6878;
+
+  --color-success: #3fb968;
+  --color-warning: #e8a13a;
+  --color-danger: #e5484d;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 8px 30px -12px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 40px -8px rgb(255 122 26 / 0.35);
+
+  --radius-card: 1rem;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-spark: spark 2.6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s ease both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spark {
+    0%, 100% { opacity: 0.25; transform: scale(0.9); }
+    50% { opacity: 0.9; transform: scale(1.05); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ember) 60%, transparent);
+  color: var(--color-cream);
+}
+
+/* Accessible focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Thin, subtle scrollbars for horizontal carousels */
+.scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+.scrollbar-slim::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Warm radial glow used behind hero / section accents */
+.glow-ember {
+  background:
+    radial-gradient(600px 280px at 20% 0%, rgb(255 122 26 / 0.14), transparent 65%),
+    radial-gradient(500px 260px at 85% 10%, rgb(229 56 59 / 0.1), transparent 60%);
+}
+
+.text-gradient-fire {
+  background: linear-gradient(100deg, var(--color-gold) 0%, var(--color-ember) 45%, var(--color-flame) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-ash) 40%, var(--color-line-soft) 50%, var(--color-ash) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.4s linear infinite;
+}
+@keyframes skeleton-wave {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
